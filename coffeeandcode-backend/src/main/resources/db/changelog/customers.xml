@@ -1,0 +1,46 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <!-- Estructura base -->
+    <changeSet id="customers-001-create" author="jorge">
+        <createTable tableName="customers">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(150)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(150)"/>
+            <column name="phone" type="VARCHAR(40)"/>
+            <column name="document_number" type="VARCHAR(50)"/>
+            <column name="notes" type="VARCHAR(500)"/>
+
+            <column name="enabled" type="TINYINT(1)" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <createIndex tableName="customers" indexName="idx_customers_name">
+            <column name="name"/>
+        </createIndex>
+        <createIndex tableName="customers" indexName="idx_customers_email">
+            <column name="email"/>
+        </createIndex>
+        <createIndex tableName="customers" indexName="idx_customers_phone">
+            <column name="phone"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Unicidades (si querés exigirlas) -->
+    <changeSet id="customers-002-uniques" author="jorge">
+        <!-- Comentá las que no quieras hacer únicas -->
+        <!-- <addUniqueConstraint tableName="customers" columnNames="email" constraintName="uk_customers_email"/> -->
+        <!-- <addUniqueConstraint tableName="customers" columnNames="document_number" constraintName="uk_customers_doc"/> -->
+    </changeSet>
+</databaseChangeLog>

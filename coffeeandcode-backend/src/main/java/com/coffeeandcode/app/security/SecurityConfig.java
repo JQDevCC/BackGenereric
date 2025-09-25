@@ -42,6 +42,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/users/me").authenticated()
                         .requestMatchers("/api/users/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/api/roles/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/customers/**").hasAuthority("ROLE_ADMIN")
+                        .requestMatchers("/api/products/**").hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authProvider())

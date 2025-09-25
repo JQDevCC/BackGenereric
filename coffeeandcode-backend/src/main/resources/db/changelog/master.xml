@@ -7,4 +7,6 @@
     <!-- Agregá más includes a medida que avances -->
     <include file="users.xml" relativeToChangelogFile="true"/>
     <include file="roles.xml" relativeToChangelogFile="true"/>
+    <include file="customers.xml" relativeToChangelogFile="true"/>
+    <include file="products.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
