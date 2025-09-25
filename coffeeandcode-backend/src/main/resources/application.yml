@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: app
+  datasource:
+    url: jdbc:mysql://localhost:3307/cc_app?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: cc_user
+    password: cc_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Liquibase crea, JPA valida
+    open-in-view: false
+    properties:
+      hibernate.format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/master.xml
+    contexts: dev
+
+server:
+  port: 8080
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:F3Vq8RrN2pZ0wX1y6K9mC4tB7uQ5sH8jL2vD9xA0yE3rT6wP}
+    expirationMinutes: 60
