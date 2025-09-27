@@ -14,7 +14,10 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/master.xml
     contexts: dev
-
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
 server:
   port: 8080
 
@@ -22,3 +25,9 @@ security:
   jwt:
     secret: ${JWT_SECRET:F3Vq8RrN2pZ0wX1y6K9mC4tB7uQ5sH8jL2vD9xA0yE3rT6wP}
     expirationMinutes: 60
+
+app:
+  storage:
+    local-root: ./uploads   # carpeta relativa al proyecto (puede ser absoluta)
+    public-base-url: http://localhost:8080/uploads  # front consumirá estas URLs
+

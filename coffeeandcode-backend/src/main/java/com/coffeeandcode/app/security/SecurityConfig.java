@@ -39,6 +39,7 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health","/api/auth/register","/api/auth/login").permitAll()
+                        .requestMatchers("/public/**", "/uploads/**").permitAll() // público
                         .requestMatchers("/api/users/me").authenticated()
                         .requestMatchers("/api/users/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/api/roles/**").hasAuthority("ROLE_ADMIN")

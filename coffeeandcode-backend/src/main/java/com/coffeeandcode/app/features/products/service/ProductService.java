@@ -1,5 +1,6 @@
 package com.coffeeandcode.app.features.products.service;
 
+import com.coffeeandcode.app.common.Slugify;
 import com.coffeeandcode.app.features.products.domain.Product;
 import com.coffeeandcode.app.features.products.repo.ProductRepository;
 import com.coffeeandcode.app.features.products.web.ProductDtos;
@@ -34,6 +35,10 @@ public class ProductService {
         if (req.price()!=null) p.setPrice(req.price());
         if (req.currency()!=null) p.setCurrency(req.currency().toUpperCase());
         if (Objects.nonNull(req.enabled())) p.setEnabled(req.enabled());
+        if (req.slug() != null)              p.setSlug(Slugify.slug(req.slug()));   // normaliza
+        if (req.metaTitle() != null)         p.setMetaTitle(req.metaTitle());
+        if (req.metaDescription() != null)   p.setMetaDescription(req.metaDescription());
+        if (req.status() != null)            p.setStatus(req.status());
         return repo.save(p);
     }
 

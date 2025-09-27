@@ -39,4 +39,17 @@ public class Product {
     @PreUpdate
     public void preUpdate(){ this.updatedAt = Instant.now(); }
 
+    @Column(length=220, unique = true)
+    private String slug;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private ProductStatus status = ProductStatus.DRAFT;
+
+    @Column(name="meta_title", length=255)
+    private String metaTitle;
+
+    @Column(name="meta_description", length=500)
+    private String metaDescription;
+
 }

@@ -1,0 +1,60 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.23.xsd">
+
+    <changeSet id="product-media-001-create" author="jorge">
+        <createTable tableName="product_media">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="product_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="type" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="storage_provider" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="url" type="VARCHAR(1000)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="filename" type="VARCHAR(255)"/>
+            <column name="mime_type" type="VARCHAR(100)"/>
+            <column name="size_bytes" type="BIGINT"/>
+
+            <column name="width" type="INT"/>
+            <column name="height" type="INT"/>
+            <column name="duration_sec" type="INT"/>
+
+            <column name="alt_text" type="VARCHAR(255)"/>
+
+            <column name="is_primary" type="TINYINT(1)" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sort_order" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="product_media" baseColumnNames="product_id"
+                                 referencedTableName="products" referencedColumnNames="id"
+                                 constraintName="fk_pm_product" onDelete="CASCADE"/>
+
+        <createIndex tableName="product_media" indexName="idx_pm_product">
+            <column name="product_id"/>
+        </createIndex>
+        <createIndex tableName="product_media" indexName="idx_pm_sort">
+            <column name="sort_order"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

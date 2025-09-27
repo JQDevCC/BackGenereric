@@ -43,4 +43,19 @@
         <!-- Si vas a exigir SKU único, descomentá: -->
         <!-- <addUniqueConstraint tableName="products" columnNames="sku" constraintName="uk_products_sku"/> -->
     </changeSet>
+    <changeSet id="products-003-add-slug-status-meta" author="jorge">
+        <addColumn tableName="products">
+            <column name="slug" type="VARCHAR(220)"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="DRAFT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="meta_title" type="VARCHAR(255)"/>
+            <column name="meta_description" type="VARCHAR(500)"/>
+        </addColumn>
+
+        <addUniqueConstraint tableName="products" columnNames="slug" constraintName="uk_products_slug"/>
+        <createIndex tableName="products" indexName="idx_products_status">
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
 </databaseChangeLog>

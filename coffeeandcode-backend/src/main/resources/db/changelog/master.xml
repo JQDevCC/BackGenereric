@@ -9,4 +9,5 @@
     <include file="roles.xml" relativeToChangelogFile="true"/>
     <include file="customers.xml" relativeToChangelogFile="true"/>
     <include file="products.xml" relativeToChangelogFile="true"/>
+    <include file="product_media.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

@@ -27,6 +27,10 @@ public class ProductDtos {
             @Size(max=1000) String description,
             @Digits(integer=13, fraction=2) @DecimalMin(value="0.00") BigDecimal price,
             @Size(min=3, max=3) String currency,
-            Boolean enabled
+            Boolean enabled,
+            String slug,
+            String metaTitle,
+            String metaDescription,
+            com.coffeeandcode.app.features.products.domain.ProductStatus status
     ) {}
 }
